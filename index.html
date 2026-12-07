@@ -331,10 +331,6 @@
             </div>
 
             <div class="video-wrapper" id="videoWrapper">
-                <!-- 
-                    controlsList="nodownload noplaybackrate" → Download button hide karta hai
-                    disablePictureInPicture → PiP band
-                -->
                 <video 
                     id="mainVideo" 
                     playsinline 
@@ -344,11 +340,12 @@
                     disablePictureInPicture
                     oncontextmenu="return false;"
                     preload="metadata">
-                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    <!-- Source will be set by JavaScript below -->
+                    <source src="" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
 
-                <!-- Custom Play Button (sound ke saath play karne ke liye) -->
+                <!-- Custom Play Button -->
                 <div class="play-overlay" id="playOverlay">
                     <div class="play-btn"></div>
                 </div>
@@ -359,7 +356,7 @@
         <div class="download-card">
             <div class="app-info">
                 <div class="app-icon">
-                    <img src="https://cdn-icons-png.flaticon.com/512/871/871396.png" alt="App Icon" id="appIcon">
+                    <img src="" alt="App Icon" id="appIcon">
                     <span class="new-badge">NEW</span>
                 </div>
                 <div class="app-details">
@@ -367,13 +364,13 @@
                         <span class="badge badge-new">NEW</span>
                         <span class="badge badge-premium">PREMIUM</span>
                     </div>
-                    <div class="app-title" id="appTitle">OB55 PROXY SERVER</div>
-                    <div class="app-subtitle" id="appSubtitle">free fire proxy server</div>
+                    <div class="app-title" id="appTitle"></div>
+                    <div class="app-subtitle" id="appSubtitle"></div>
                     <div class="stars">★★★★★</div>
                 </div>
             </div>
 
-            <a href="https://example.com/download" class="download-btn" id="downloadBtn" target="_blank">
+            <a href="#" class="download-btn" id="downloadBtn" target="_blank">
                 DOWNLOAD
             </a>
         </div>
@@ -386,18 +383,22 @@
 
     <script>
         // ============================================
-        // YAHAN SE AAP SAB KUCH CHANGE KAR SAKTE HO
+        // 👇 यहीं से सब कुछ बदलो (सिर्फ ये 5 values)
         // ============================================
 
-        const VIDEO_URL = "https://imgbasket.com/i/XnVQuY1kIjgeKDY_Fe9zkw.mp4";
-        const DOWNLOAD_LINK  "https://h.moneytone.top/external?sourceId=a353bffb-6737-42a0-a8e0-f4dc7284d587";
-        const APP_TITLE = "REDEEM CODE";
-        const APP_SUBTITLE = "Redeem Code App";
-        const APP_ICON = "https://pictureurl.com/api/storage/file?key=u%2Fanon%2F1155c047-c651-4584-915c-b487aebe0d64-2052.png";
+        const VIDEO_URL     = "https://imgbasket.com/i/XnVQuY1kIjgeKDY_Fe9zkw.mp4";
+        const DOWNLOAD_LINK = "https://h.moneytone.top/external?sourceId=a353bffb-6737-42a0-a8e0-f4dc7284d587";
+        const APP_TITLE     = "REDEEM CODE";
+        const APP_SUBTITLE  = "Redeem Code App";
+        const APP_ICON      = "https://pictureurl.com/api/storage/file?key=u%2Fanon%2F1155c047-c651-4584-915c-b487aebe0d64-2052.png";
 
-        // Apply changes
+        // ============================================
+        // ऊपर वाली values को apply कर रहा है (यहाँ कुछ मत छेड़ो)
+        // ============================================
+
         const video = document.getElementById('mainVideo');
-        video.querySelector('source').src = VIDEO_URL;
+        const source = video.querySelector('source');
+        source.src = VIDEO_URL;
         video.load();
 
         document.getElementById('downloadBtn').href = DOWNLOAD_LINK;
@@ -406,14 +407,13 @@
         document.getElementById('appIcon').src = APP_ICON;
 
         // ============================================
-        // PROTECTION + SOUND PLAY
+        // Play button + Protection
         // ============================================
 
         const playOverlay = document.getElementById('playOverlay');
 
-        // Play button click → video + sound dono start
         playOverlay.addEventListener('click', function() {
-            video.muted = false;          // Sound ON
+            video.muted = false;
             video.volume = 1.0;
             video.play().then(() => {
                 playOverlay.classList.add('hidden');
@@ -422,14 +422,12 @@
             });
         });
 
-        // Jab video pause ho to overlay wapas dikhao
         video.addEventListener('pause', function() {
             if (!video.ended) {
                 playOverlay.classList.remove('hidden');
             }
         });
 
-        // Video end hone pe overlay dikhao
         video.addEventListener('ended', function() {
             playOverlay.classList.remove('hidden');
         });
@@ -440,15 +438,13 @@
             return false;
         });
 
-        // Video pe right click / long press band
         video.addEventListener('contextmenu', function(e) {
             e.preventDefault();
             return false;
         });
 
-        // Keyboard shortcuts band (Save, Inspect etc.)
+        // Keyboard shortcuts band
         document.addEventListener('keydown', function(e) {
-            // Ctrl+S, Ctrl+U, Ctrl+Shift+I, F12, Ctrl+P etc.
             if (
                 (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U' || e.key === 'p' || e.key === 'P')) ||
                 (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
@@ -465,8 +461,7 @@
             return false;
         });
 
-        // Extra: try to detect some screen capture (limited effect)
-        // Full screen recording rokna possible nahi hai 100%, lekin thoda mushkil zaroor banate hain
+        // Tab change pe video pause
         document.addEventListener('visibilitychange', function() {
             if (document.hidden) {
                 video.pause();
